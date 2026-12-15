@@ -20,9 +20,9 @@ on:
 permissions:
   contents: read
 
-# Allow one concurrent deployment
+# Keep preview builds separate from deployments.
 concurrency:
-  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'deploy' }}
+  group: pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
   cancel-in-progress: true
 
 jobs:
